@@ -59,7 +59,8 @@
         <div><dt>Fake password requests</dt><dd>Windows that ask for your Mac password but come from a program you shouldn’t trust.</dd></div>
         <div><dt>Internet settings</dt><dd>Changes that could send your web traffic through someone else’s computer.</dd></div>
         <div><dt>Apps and browser extensions</dt><dd>Signs that an app was altered after its developer released it, and extensions that were added without using the browser’s store.</dd></div>
-        <div><dt>Your Mac’s own protection</dt><dd>Whether disk encryption, the macOS firewall and other security settings are on, and whether an update is waiting.</dd></div>
+        <div><dt>Your Mac’s own protection</dt><dd>Whether disk encryption, the macOS firewall and other security settings are on, whether an update is waiting, and which known security flaws affect your version of macOS.</dd></div>
+        <div><dt>Files you’re not sure about</dt><dd>You can check an app, installer, disk image, ZIP file or script before you open it.</dd></div>
       </dl>
     </div>
   </section>
@@ -83,12 +84,26 @@
       <div class="text">
         <h2>Blocking suspicious connections</h2>
         <p>Amiss includes a firewall, which is off until you turn it on. It checks programs when they try to connect to the internet and blocks the ones that look like an attack. You can also block any app you choose.</p>
+        <p>When it blocks something, it tells you why and which program started it. It also lists apps that use the internet for the first time.</p>
         <p>The firewall uses the address a program connects to and the amount of data it sends. It doesn’t read the data.</p>
       </div>
       <picture>
         <source srcset="images/firewall-dark.webp" media="(prefers-color-scheme: dark)">
-        <img class="window" src="images/firewall-light.webp" width="1800" height="1174" loading="lazy" alt="The Firewall page, showing how many connections were checked each day, how much data was sent and one suspicious program that was blocked.">
+        <img class="window" src="images/firewall-light.webp" width="1800" height="1174" loading="lazy" alt="The Firewall page, showing a blocked program with the reason, the app that started it, the command and the addresses it tried to reach.">
       </picture>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <h2>Experimental features</h2>
+      <div>
+        <p>These are off until you turn them on. They’re newer than the rest of Amiss, so they may be wrong more often.</p>
+        <dl>
+          <div><dt>ClickFix protection</dt><dd>Some fake websites ask you to copy a command and paste it into Terminal, for example to prove you’re human. The command installs harmful software. This trick is called ClickFix. Amiss warns you when a command you copy in a browser looks like an attack, before you paste it.</dd></div>
+          <div><dt>Unusual activity</dt><dd>Amiss spends 14 days learning what’s normal on your Mac. After that, it makes a note when a program does something for the first time, such as using the internet. You only get an alert if something else about the program is suspicious too.</dd></div>
+        </dl>
+      </div>
     </div>
   </section>
 
@@ -128,6 +143,7 @@
       <div class="prose">
         <p>Amiss doesn’t collect information about you, and you don’t need an account. The developer can’t see anything on your Mac, except what you choose to send in a report.</p>
         <p>Alerts and history are saved only on your Mac. They can include file names, commands and internet addresses.</p>
+        <p>If you turn on the firewall, Amiss saves how many connections it checks, how much data each app sends each day and when each app first used the internet. For anything it blocks, it also saves the addresses it tried to reach. If it looked like an attack, Amiss saves the reason, the command and what started it, and removes passwords where it recognizes them. This stays on your Mac.</p>
         <p>If you turn on unusual activity, Amiss also saves which programs you use, on which days, and whether they run commands, use the internet or keep the processor busy. This stays on your Mac too.</p>
         <p>If you turn on ClickFix protection, Amiss reads text you copy in a browser to check it for harmful commands. It does this on your Mac and doesn’t save or send the text.</p>
         <p>Amiss can cause your Mac to send something over the internet in four cases:</p>
