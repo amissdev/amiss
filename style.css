@@ -64,6 +64,7 @@ dd { margin: 2px 0 0; color: var(--quiet); }
 .feature .text p { max-width: 40em; margin-bottom: .7em; }
 
 details { margin-top: 1.5em; }
+summary + p { margin-top: .7em; }
 summary { cursor: pointer; font-weight: 600; }
 table { border-collapse: collapse; width: 100%; margin-top: 12px; font-size: .9688rem; }
 th, td { text-align: left; vertical-align: top; padding: 9px 20px 9px 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
