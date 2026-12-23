@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amiss: a security app for Mac</title>
+<meta name="description" content="Amiss watches your Mac for changes that malware or an attacker might make, explains each one, and helps you respond. Everything stays on your Mac.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="name" href="#main"><img src="icon.svg" alt="" width="32" height="32">Amiss</a>
+  <nav aria-label="Sections">
+    <a href="#watches">What it watches</a>
+    <a href="#endpoint-security">Endpoint Security</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="lead">
+        <h1>Know when something changes on your Mac</h1>
+        <p>Amiss is a security app that alerts you to changes malware or an attacker might make. It explains what happened and helps you put it right.</p>
+        <p class="status">In private testing on macOS 14 and later. Not available to download yet.</p>
+      </div>
+      <div class="stage">
+        <svg class="hare" viewBox="14 0 92 80" aria-hidden="true">
+          <path d="M50 49C67 49 78 59 78 72C78 85 65 91 50 91C35 91 22 85 22 72C22 59 33 49 50 49Z"/>
+          <path d="M31 55C23 41 22 20 29 7C40 14 46 34 46 56Z"/>
+          <g class="ear">
+            <path d="M69 55C73.5 47 75.6 40 76 30L75.6 27.5L57.2 27.5L56.4 30C54.5 38 54 45 54 56Z"/>
+            <g class="odd"><path class="tip" d="M56.4 30C58 20 63.5 12 71 7C75 13 76.6 21 76 30Z"/><circle class="bend" cx="66.2" cy="30" r="9.8"/></g>
+          </g>
+          <g class="eyes"><circle cx="38" cy="70" r="4.2"/><circle cx="62" cy="70" r="4.2"/></g>
+        </svg>
+        <picture>
+          <source srcset="images/home-dark.webp" media="(prefers-color-scheme: dark)">
+          <img class="window" src="images/home-light.webp" width="1800" height="1174" alt="The Amiss home page, showing two critical alerts, a list of recent changes and the state of the Mac’s protections.">
+        </picture>
+        <p class="note">All pictures on this page use sample data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="watches">
+    <div class="wrap split">
+      <h2>What it watches</h2>
+      <dl>
+        <div><dt>Programs that start by themselves</dt><dd>Login items, launch agents and daemons, scheduled jobs and shell startup files.</dd></div>
+        <div><dt>Ways into your Mac</dt><dd>Remote Login, Screen Sharing, SSH keys, new administrator accounts and remote access apps.</dd></div>
+        <div><dt>Commands and password prompts</dt><dd>Known attack commands, such as a downloaded script sent straight to a shell, and password prompts from programs you shouldn’t trust.</dd></div>
+        <div><dt>Network settings and connections</dt><dd>DNS, proxies, certificates and the hosts file, plus which apps are connected and how much they send.</dd></div>
+        <div><dt>Built-in protection</dt><dd>FileVault, Gatekeeper, System Integrity Protection, the macOS firewall and overdue updates.</dd></div>
+        <div><dt>Developer tools</dt><dd>Git hooks, package settings and AI tool settings that can run commands without asking.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature">
+      <div class="text">
+        <h2>Alerts that explain themselves</h2>
+        <p>Each alert says what changed, why it matters and what to do next. The details are there too: the program, its developer signature and the matching MITRE ATT&amp;CK technique.</p>
+        <p>You decide whether a change was expected. If it wasn’t, Amiss can undo many changes for you, and it gives you steps for the rest.</p>
+      </div>
+      <picture>
+        <source srcset="images/alerts-dark.webp" media="(prefers-color-scheme: dark)">
+        <img class="window" src="images/alerts-light.webp" width="1800" height="1174" loading="lazy" alt="A critical alert for an unsigned launch daemon, with its findings, technical details and three steps to follow.">
+      </picture>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature">
+      <div class="text">
+        <h2>A firewall you can choose to turn on</h2>
+        <p>The optional firewall checks each program as it opens a connection and refuses the ones that match a known attack. You can also block any app you choose.</p>
+        <p>It sees where a program connects and how much it sends, never what is inside.</p>
+      </div>
+      <picture>
+        <source srcset="images/firewall-dark.webp" media="(prefers-color-scheme: dark)">
+        <img class="window" src="images/firewall-light.webp" width="1800" height="1174" loading="lazy" alt="The Firewall page, with connections checked by day, data sent and one suspicious program that was refused.">
+      </picture>
+    </div>
+  </section>
+
+  <section id="endpoint-security" class="field">
+    <div class="wrap split">
+      <h2>Why Amiss needs Endpoint Security</h2>
+      <div class="prose">
+        <p>Amiss checks running programs once a second. A malicious program that finishes faster than that can be missed, and Amiss can only respond after a program has started.</p>
+        <p>Apple’s Endpoint Security framework would close that gap. Amiss doesn’t use it yet, because each developer needs Apple’s permission first. With it, Amiss would:</p>
+        <ul>
+          <li><strong>Stop known attacks before they run.</strong> Amiss would check a program as it starts and refuse it if it matches an attack pattern, such as a fake password prompt.</li>
+          <li><strong>See changes as they happen.</strong> Amiss would be told about a new startup item at once and could name the program that added it.</li>
+          <li><strong>Notice password theft.</strong> Amiss would see when an unfamiliar program opens the files that hold saved passwords, and alert you.</li>
+        </ul>
+        <p>It would run as a system extension that you approve in System Settings and can turn off at any time. Events would be examined on your Mac and used only to protect it.</p>
+        <details>
+          <summary>Events Amiss would use</summary>
+          <table>
+            <thead><tr><th scope="col">Event</th><th scope="col">Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>AUTH_EXEC</code></td><td>Refuse a program that matches a known attack</td></tr>
+              <tr><td><code>NOTIFY_EXEC</code></td><td>Record which program started another</td></tr>
+              <tr><td><code>NOTIFY_OPEN</code></td><td>Notice access to saved passwords</td></tr>
+              <tr><td><code>NOTIFY_BTM_LAUNCH_ITEM_ADD</code></td><td>Report new startup items at once</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap split">
+      <h2>Privacy</h2>
+      <div class="prose">
+        <p>Amiss has no account, no analytics and no server. Its developer receives nothing from your Mac.</p>
+        <p>Alerts, history and firewall totals are saved only on your Mac. They can include file paths, commands and the addresses your apps connect to.</p>
+        <p>Your Mac contacts others because of Amiss in three cases:</p>
+        <ul>
+          <li>macOS may contact Apple when Amiss asks it to look for software updates or check whether a file is notarized.</li>
+          <li>If you choose to look up the name of an address, your DNS server receives that address.</li>
+          <li>If you choose to look something up on VirusTotal, your browser opens its website with a file’s fingerprint, an address or a domain. The file itself is never uploaded.</li>
+        </ul>
+        <p>This website uses no cookies or tracking. It is hosted on GitHub Pages, and GitHub may log visitors’ IP addresses for security.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <h2>What it can’t do</h2>
+      <div class="prose">
+        <p>Amiss works alongside the protection built into macOS and doesn’t replace it. It isn’t an antivirus and doesn’t scan your whole disk for known malware.</p>
+        <p>It can miss a malicious program that looks ordinary or has a valid developer signature. On its first run it treats existing settings as normal unless they already match an attack.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap split">
+      <h2>Contact</h2>
+      <div class="prose">
+        <p>Amiss is made by an independent developer. For questions or to report a security problem, write to <a href="mailto:amissdev@proton.me">amissdev@proton.me</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Mac and macOS are trademarks of Apple Inc. Amiss is not affiliated with Apple.</div></footer>
+</body>
+</html>
