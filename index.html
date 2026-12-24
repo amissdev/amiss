@@ -55,10 +55,11 @@
       <dl>
         <div><dt>Programs that start by themselves</dt><dd>Harmful programs often set themselves to open every time you turn on your Mac.</dd></div>
         <div><dt>Access from another computer</dt><dd>Settings, user accounts and apps that could let someone else control your Mac.</dd></div>
-        <div><dt>Commands used in attacks</dt><dd>For example, a command that a fake website tells you to paste into Terminal.</dd></div>
+        <div><dt>Commands used in attacks</dt><dd>For example, a command that a fake website tells you to paste into Terminal. Amiss also recognizes common ways of hiding what a command does.</dd></div>
         <div><dt>Fake password requests</dt><dd>Windows that ask for your Mac password but come from a program you shouldn’t trust.</dd></div>
+        <div><dt>Copies of your passwords</dt><dd>Programs that steal passwords often collect copies in one folder before sending them away. Amiss looks for those copies.</dd></div>
         <div><dt>Internet settings</dt><dd>Changes that could send your web traffic through someone else’s computer.</dd></div>
-        <div><dt>Apps and browser extensions</dt><dd>Signs that an app was altered after its developer released it, and extensions that were added without using the browser’s store.</dd></div>
+        <div><dt>Apps and browser extensions</dt><dd>Signs that an app was altered after its developer released it, apps that change to a new developer or gain new capabilities, and new browser extensions or ones that gain more access.</dd></div>
         <div><dt>Your Mac’s own protection</dt><dd>Whether disk encryption, the macOS firewall and other security settings are on, whether an update is waiting, and which known security flaws affect your version of macOS.</dd></div>
         <div><dt>Files you’re not sure about</dt><dd>You can check an app, installer, disk image, ZIP file or script before you open it.</dd></div>
       </dl>
@@ -82,10 +83,24 @@
   <section>
     <div class="wrap feature">
       <div class="text">
+        <h2>Choosing your settings</h2>
+        <p>The first time you open Amiss, it asks whether you want to turn on each of its optional protections. For example, Amiss can stop a dangerous program for you, or only tell you about it.</p>
+        <p>Each question explains what you’d be turning on and what the downsides are. You can skip the questions, and you can change your answers later in Settings.</p>
+      </div>
+      <picture>
+        <source srcset="images/setup-dark.webp" media="(prefers-color-scheme: dark)">
+        <img class="window" src="images/setup-light.webp" width="1800" height="1174" loading="lazy" alt="A question from the setup guide: If something dangerous turns up, should Amiss stop it for you? The answers are No, Just Tell Me and Yes, Stop It.">
+      </picture>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature">
+      <div class="text">
         <h2>Blocking suspicious connections</h2>
         <p>Amiss includes a firewall, which is off until you turn it on. It checks programs when they try to connect to the internet and blocks the ones that look like an attack. You can also block any app you choose.</p>
         <p>When it blocks something, it tells you why and which program started it. It also lists apps that use the internet for the first time.</p>
-        <p>The firewall uses the address a program connects to and the amount of data it sends. It doesn’t read the data.</p>
+        <p>The firewall uses the address a program connects to and the amount of data it sends. It doesn’t read the data. Video calls and some faster web connections aren’t checked.</p>
       </div>
       <picture>
         <source srcset="images/firewall-dark.webp" media="(prefers-color-scheme: dark)">
@@ -95,15 +110,22 @@
   </section>
 
   <section>
-    <div class="wrap split">
+    <div class="wrap feature">
+      <div class="text">
       <h2>Experimental features</h2>
       <div>
         <p>These are off until you turn them on. They’re newer than the rest of Amiss, so they may be wrong more often.</p>
         <dl>
           <div><dt>ClickFix protection</dt><dd>Some fake websites ask you to copy a command and paste it into Terminal, for example to prove you’re human. The command installs harmful software. This trick is called ClickFix. Amiss warns you when a command you copy in a browser looks like an attack, before you paste it.</dd></div>
-          <div><dt>Unusual activity</dt><dd>Amiss spends 14 days learning what’s normal on your Mac. After that, it makes a note when a program does something for the first time, such as using the internet. You only get an alert if something else about the program is suspicious too.</dd></div>
+          <div><dt>Unusual activity</dt><dd>Attackers sometimes hide harmful code in an update to an app that people already trust. Amiss spends 14 days learning what your apps normally do and where they connect. After that, it can warn you when one of them starts behaving differently. You only get an alert if there’s more than one reason to be suspicious. Web browsers are left out, because they connect to new places all the time.</dd></div>
+          <div><dt>What was exposed</dt><dd>If a harmful program did run, Amiss lists what it could have reached on your Mac, such as saved passwords or crypto wallets. It then gives you a plan to follow, with the most urgent step first. It can’t tell you what was really taken.</dd></div>
         </dl>
       </div>
+      </div>
+      <picture>
+        <source srcset="images/plan-dark.webp" media="(prefers-color-scheme: dark)">
+        <img class="window" src="images/plan-light.webp" width="1800" height="1174" loading="lazy" alt="A recovery plan under a critical alert, with steps to tick off and the most urgent one first.">
+      </picture>
     </div>
   </section>
 
@@ -144,10 +166,12 @@
         <p>Amiss doesn’t collect information about you, and you don’t need an account. The developer can’t see anything on your Mac, except what you choose to send in a report.</p>
         <p>Alerts and history are saved only on your Mac. They can include file names, commands and internet addresses.</p>
         <p>If you turn on the firewall, Amiss saves how many connections it checks, how much data each app sends each day and when each app first used the internet. For anything it blocks, it also saves the addresses it tried to reach. If it looked like an attack, Amiss saves the reason, the command and what started it, and removes passwords where it recognizes them. This stays on your Mac.</p>
-        <p>If you turn on unusual activity, Amiss also saves which programs you use, on which days, and whether they run commands, use the internet or keep the processor busy. This stays on your Mac too.</p>
+        <p>If you turn on unusual activity, Amiss also saves which programs you use, on which days, when they were updated, and whether they run commands, use the internet or keep the processor busy. The places they connect to are saved in a scrambled form that doesn’t show the website or address. The full address appears only when Amiss reports it in an alert or in History. All of this stays on your Mac.</p>
+        <p>If you turn on “What was exposed”, Amiss checks which browsers, wallets, password managers and similar items are on your Mac. It doesn’t open them. It saves only the steps you tick off.</p>
         <p>If you turn on ClickFix protection, Amiss reads text you copy in a browser to check it for harmful commands. It does this on your Mac and doesn’t save or send the text.</p>
-        <p>Amiss can cause your Mac to send something over the internet in four cases:</p>
+        <p>Amiss can cause your Mac to send something over the internet in five cases:</p>
         <ul>
+          <li><strong>Looking for a new version.</strong> Once a day, Amiss asks this website for the newest version number. It sends nothing about you or your Mac, but GitHub, which hosts the website, can see your IP address. You can turn this off in Settings. If you choose to install a new version, Amiss downloads it from this website too.</li>
           <li><strong>Checks with Apple.</strong> Amiss asks macOS whether an update is available, or whether Apple has checked a file you want to open. macOS may contact Apple to find out.</li>
           <li><strong>Looking up an internet address.</strong> If you ask who an address belongs to, it’s sent to the DNS service your Mac already uses to find websites.</li>
           <li><strong>Looking something up on VirusTotal.</strong> This website checks files and addresses for known threats. If you choose to use it, your browser sends it the address, or a code that identifies the file. The file itself isn’t uploaded.</li>
