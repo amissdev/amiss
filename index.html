@@ -42,7 +42,7 @@
         </svg>
         <picture>
           <source srcset="images/home-dark.webp" media="(prefers-color-scheme: dark)">
-          <img class="window" src="images/home-light.webp" width="1800" height="1174" alt="The Amiss home page, showing two critical alerts, a list of recent changes and the state of the Mac’s protections.">
+          <img class="window" src="images/home-light.webp" width="1800" height="1152" alt="The Amiss home page, showing two critical alerts, a list of recent changes and the state of the Mac’s protections.">
         </picture>
         <p class="note">The pictures on this page show made-up examples.</p>
       </div>
@@ -56,12 +56,12 @@
         <div><dt>Programs that start by themselves</dt><dd>Harmful programs often set themselves to open every time you turn on your Mac.</dd></div>
         <div><dt>Access from another computer</dt><dd>Settings, user accounts and apps that could let someone else control your Mac.</dd></div>
         <div><dt>Commands used in attacks</dt><dd>For example, a command that a fake website tells you to paste into Terminal. Amiss also recognizes common ways of hiding what a command does.</dd></div>
-        <div><dt>Fake password requests</dt><dd>Windows that ask for your Mac password but come from a program you shouldn’t trust.</dd></div>
+        <div><dt>Fake password requests</dt><dd>Windows that ask for your Mac password but come from a program you shouldn’t trust. Some of these programs keep closing Finder and the Dock, so that their window is all you can use. Amiss notices that too.</dd></div>
         <div><dt>Copies of your passwords</dt><dd>Programs that steal passwords often collect copies in one folder before sending them away. Amiss looks for those copies.</dd></div>
         <div><dt>Internet settings</dt><dd>Changes that could send your web traffic through someone else’s computer.</dd></div>
         <div><dt>Apps and browser extensions</dt><dd>Signs that an app was altered after its developer released it, apps that change to a new developer or gain new capabilities, and new browser extensions or ones that gain more access.</dd></div>
         <div><dt>Your Mac’s own protection</dt><dd>Whether disk encryption, the macOS firewall and other security settings are on, whether an update is waiting, and which known security flaws affect your version of macOS.</dd></div>
-        <div><dt>Files you’re not sure about</dt><dd>You can check an app, installer, disk image, ZIP file or script before you open it.</dd></div>
+        <div><dt>Files you’re not sure about</dt><dd>You can check an app, installer, disk image, ZIP file or script before you open it. Amiss can also check new downloads for you.</dd></div>
       </dl>
     </div>
   </section>
@@ -75,7 +75,36 @@
       </div>
       <picture>
         <source srcset="images/alerts-dark.webp" media="(prefers-color-scheme: dark)">
-        <img class="window" src="images/alerts-light.webp" width="1800" height="1174" loading="lazy" alt="A critical alert about a program that was set to start by itself, with the reasons, technical details and three steps to follow.">
+        <img class="window" src="images/alerts-light.webp" width="1800" height="1152" loading="lazy" alt="A critical alert about a program that was set to start by itself, with the reasons, technical details and three steps to follow.">
+      </picture>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature">
+      <div class="text">
+        <h2>Files in quarantine</h2>
+        <p>When you have Amiss remove a file, it isn’t deleted right away. It goes into quarantine, where it can’t start again.</p>
+        <p>The Quarantine list shows every file kept there, where it came from and why it was removed. If a file turns out to be harmless, you can put it back where it was. If not, you can delete it for good. Amiss asks you before it does either.</p>
+      </div>
+      <picture>
+        <source srcset="images/quarantine-dark.webp" media="(prefers-color-scheme: dark)">
+        <img class="window" src="images/quarantine-light.webp" width="1800" height="1152" loading="lazy" alt="The Quarantine list with three files. The first one is open and shows why it was removed, where it came from and buttons to restore or delete it.">
+      </picture>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature">
+      <div class="text">
+        <h2>Checking a file before you open it</h2>
+        <p>You can drop an app, installer, disk image, ZIP file or script on Amiss to check it before you open it. Amiss looks at what’s inside as well, and tells you if it finds a reason not to open it.</p>
+        <p>It asks the malware scanner that comes with macOS, which recognizes harmful software Apple already knows about. Amiss also knows who makes many popular apps, so it can tell you when a copy isn’t the real one.</p>
+        <p>If you like, Amiss can check new files in your Downloads folder and alert you only if something looks wrong. This is off until you turn it on. It can’t stop you from opening a file before the check is done, and it skips files larger than 2 GB.</p>
+      </div>
+      <picture>
+        <source srcset="images/check-dark.webp" media="(prefers-color-scheme: dark)">
+        <img class="window" src="images/check-light.webp" width="1800" height="1152" loading="lazy" alt="The Check a file page, telling you not to open an app because it isn’t the real one, with the details of the file below.">
       </picture>
     </div>
   </section>
@@ -89,7 +118,7 @@
       </div>
       <picture>
         <source srcset="images/setup-dark.webp" media="(prefers-color-scheme: dark)">
-        <img class="window" src="images/setup-light.webp" width="1800" height="1174" loading="lazy" alt="A question from the setup guide: If something dangerous turns up, should Amiss stop it for you? The answers are No, Just Tell Me and Yes, Stop It.">
+        <img class="window" src="images/setup-light.webp" width="1800" height="1152" loading="lazy" alt="A question from the setup guide: If something dangerous turns up, should Amiss stop it for you? The answers are No, Just Tell Me and Yes, Stop It.">
       </picture>
     </div>
   </section>
@@ -100,11 +129,12 @@
         <h2>Blocking suspicious connections</h2>
         <p>Amiss includes a firewall, which is off until you turn it on. It checks programs when they try to connect to the internet and blocks the ones that look like an attack. You can also block any app you choose.</p>
         <p>When it blocks something, it tells you why and which program started it. It also lists apps that use the internet for the first time.</p>
-        <p>The firewall uses the address a program connects to and the amount of data it sends. It doesn’t read the data. Video calls and some faster web connections aren’t checked.</p>
+        <p>While the firewall is on, you can see how much data each app has received and sent today, or over the last 7 or 30 days. This includes video streaming.</p>
+        <p>The firewall uses the address a program connects to and the amount of data it sends. It doesn’t read the data. It can’t check or block video calls and some web connections, but it does count their data.</p>
       </div>
       <picture>
         <source srcset="images/firewall-dark.webp" media="(prefers-color-scheme: dark)">
-        <img class="window" src="images/firewall-light.webp" width="1800" height="1174" loading="lazy" alt="The Firewall page, showing a blocked program with the reason, the app that started it, the command and the addresses it tried to reach.">
+        <img class="window" src="images/firewall-light.webp" width="1800" height="1152" loading="lazy" alt="The Firewall page, showing a blocked program with the reason, a chart of the data received today and the apps that received the most.">
       </picture>
     </div>
   </section>
@@ -124,7 +154,7 @@
       </div>
       <picture>
         <source srcset="images/plan-dark.webp" media="(prefers-color-scheme: dark)">
-        <img class="window" src="images/plan-light.webp" width="1800" height="1174" loading="lazy" alt="A recovery plan under a critical alert, with steps to tick off and the most urgent one first.">
+        <img class="window" src="images/plan-light.webp" width="1800" height="1152" loading="lazy" alt="A recovery plan under a critical alert, with steps to tick off and the most urgent one first.">
       </picture>
     </div>
   </section>
@@ -165,14 +195,16 @@
       <div class="prose">
         <p>Amiss doesn’t collect information about you, and you don’t need an account. The developer can’t see anything on your Mac, except what you choose to send in a report.</p>
         <p>Alerts and history are saved only on your Mac. They can include file names, commands and internet addresses.</p>
-        <p>If you turn on the firewall, Amiss saves how many connections it checks, how much data each app sends each day and when each app first used the internet. For anything it blocks, it also saves the addresses it tried to reach. If it looked like an attack, Amiss saves the reason, the command and what started it, and removes passwords where it recognizes them. This stays on your Mac.</p>
+        <p>If you turn on the firewall, Amiss saves how many connections it checks, how much data your apps receive and send, and when each app first used the internet. The amounts of data are kept for 90 days and don’t show where any of it went. For anything it blocks, it also saves the addresses it tried to reach. If it looked like an attack, Amiss saves the reason, the command and what started it, and removes passwords where it recognizes them. This stays on your Mac.</p>
+        <p>Amiss checks files on your Mac and doesn’t upload them. If you turn on the check for new downloads, macOS asks whether Amiss may open your Downloads folder.</p>
+        <p>For each file in quarantine, Amiss saves where the file was and why it was removed. The file and this information stay on your Mac.</p>
         <p>If you turn on unusual activity, Amiss also saves which programs you use, on which days, when they were updated, and whether they run commands, use the internet or keep the processor busy. The places they connect to are saved in a scrambled form that doesn’t show the website or address. The full address appears only when Amiss reports it in an alert or in History. All of this stays on your Mac.</p>
         <p>If you turn on “What was exposed”, Amiss checks which browsers, wallets, password managers and similar items are on your Mac. It doesn’t open them. It saves only the steps you tick off.</p>
         <p>If you turn on ClickFix protection, Amiss reads text you copy in a browser to check it for harmful commands. It does this on your Mac and doesn’t save or send the text.</p>
         <p>Amiss can cause your Mac to send something over the internet in five cases:</p>
         <ul>
           <li><strong>Looking for a new version.</strong> Once a day, Amiss asks this website for the newest version number. It sends nothing about you or your Mac, but GitHub, which hosts the website, can see your IP address. You can turn this off in Settings. If you choose to install a new version, Amiss downloads it from this website too.</li>
-          <li><strong>Checks with Apple.</strong> Amiss asks macOS whether an update is available, or whether Apple has checked a file you want to open. macOS may contact Apple to find out.</li>
+          <li><strong>Checks with Apple.</strong> Amiss asks macOS whether an update is available, or whether Apple has checked a file, such as a new download. macOS may contact Apple to find out.</li>
           <li><strong>Looking up an internet address.</strong> If you ask who an address belongs to, it’s sent to the DNS service your Mac already uses to find websites.</li>
           <li><strong>Looking something up on VirusTotal.</strong> This website checks files and addresses for known threats. If you choose to use it, your browser sends it the address, or a code that identifies the file. The file itself isn’t uploaded.</li>
           <li><strong>Reporting a false alarm.</strong> If you choose to report an alert that was wrong, Amiss shows you the report and sends it only when you click Send. It includes the detection, the file’s path and code, the command, and anything you write. It doesn’t include your email address. Amiss removes usernames, passwords and full web addresses where it recognizes them. The report goes to a service hosted by Cloudflare, which sees your IP address. We use the address only to limit spam and don’t save it. Reports are deleted once nobody has sent the same one for 90 days. If a report can’t be sent this way, you can send it from your own mail app instead, which shows your email address.</li>
@@ -186,8 +218,8 @@
     <div class="wrap split">
       <h2>What Amiss can’t do</h2>
       <div class="prose">
-        <p>Amiss can’t catch everything. It doesn’t replace antivirus software or the protection built into macOS, and it doesn’t scan your Mac for known viruses.</p>
-        <p>It can miss a harmful program that looks ordinary or comes from a developer Apple has verified. The first time it runs, it treats your current settings as normal unless something already looks like an attack.</p>
+        <p>Amiss can’t catch everything. It doesn’t replace antivirus software or the protection built into macOS, and it doesn’t search every file on your Mac for viruses.</p>
+        <p>It can miss a harmful program or file that looks ordinary or comes from a developer Apple has verified. The first time it runs, it treats your current settings as normal unless something already looks like an attack.</p>
       </div>
     </div>
   </section>

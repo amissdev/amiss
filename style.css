@@ -61,7 +61,7 @@ dd { margin: 2px 0 0; color: var(--quiet); }
 
 .feature { display: grid; gap: 32px; }
 .feature .text { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 0 64px; }
-.feature .text h2 { grid-row: 1 / span 3; }
+.feature .text h2 { grid-row: 1 / span 5; }
 .feature .text p { max-width: 40em; margin-bottom: .7em; }
 .feature .text dl { margin-top: 1.5em; }
 
