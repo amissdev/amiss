@@ -61,6 +61,8 @@
         <div><dt>Internet settings</dt><dd>Changes that could send your web traffic through someone else’s computer.</dd></div>
         <div><dt>Apps and browser extensions</dt><dd>Signs that an app was altered after its developer released it, apps that change to a new developer or gain new capabilities, and new browser extensions or ones that gain more access.</dd></div>
         <div><dt>Your Mac’s own protection</dt><dd>Whether disk encryption, the macOS firewall and other security settings are on, whether an update is waiting, and which known security flaws affect your version of macOS.</dd></div>
+        <div><dt>Apple’s malware scans</dt><dd>macOS scans your Mac for known malware in the background, but doesn’t tell you what it finds. Amiss alerts you if it found or removed something, usually within an hour. It also shows when the scans last finished and when Apple last updated its malware rules. macOS only lets administrators see the results of the scans.</dd></div>
+        <div><dt>Apps you’ve already opened</dt><dd>Amiss checks them again whenever Apple updates its malware rules, in case one turns out to be harmful.</dd></div>
         <div><dt>Files you’re not sure about</dt><dd>You can check an app, installer, disk image, ZIP file or script before you open it. Amiss can also check new downloads for you.</dd></div>
       </dl>
     </div>
@@ -105,6 +107,21 @@
       <picture>
         <source srcset="images/check-dark.webp" media="(prefers-color-scheme: dark)">
         <img class="window" src="images/check-light.webp" width="1800" height="1152" loading="lazy" alt="The Check a file page, telling you not to open an app because it isn’t the real one, with the details of the file below.">
+      </picture>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap feature">
+      <div class="text">
+        <h2>Checking apps you’ve already opened</h2>
+        <p>An app can seem fine when you open it and only be recognized as malware weeks later. macOS checks an app when you open it, so you may not find out unless you open it again.</p>
+        <p>Amiss keeps a list of the apps you’ve opened. Each time Apple updates its malware rules, a feature called Second Look checks them again. If one turns out to be harmful, you get an alert that says when you first and last opened it, and you can move it to the Trash from there. Amiss also tells you if Apple withdraws its approval of an app or its developer’s certificate.</p>
+        <p>Second Look can only find malware that Apple knows about. It’s on when you install Amiss, and you can turn it off in Settings. That also deletes the list.</p>
+      </div>
+      <picture>
+        <source srcset="images/again-dark.webp" media="(prefers-color-scheme: dark)">
+        <img class="window" src="images/again-light.webp" width="1800" height="1152" loading="lazy" alt="A critical alert about an app called Reader, which Apple now recognizes as malware. It shows when the app was first and last opened and has a Move to Trash button.">
       </picture>
     </div>
   </section>
@@ -197,6 +214,8 @@
         <p>Alerts and history are saved only on your Mac. They can include file names, commands and internet addresses.</p>
         <p>If you turn on the firewall, Amiss saves how many connections it checks, how much data your apps receive and send, and when each app first used the internet. The amounts of data are kept for 90 days and don’t show where any of it went. For anything it blocks, it also saves the addresses it tried to reach. If it looked like an attack, Amiss saves the reason, the command and what started it, and removes passwords where it recognizes them. This stays on your Mac.</p>
         <p>Amiss checks files on your Mac and doesn’t upload them. If you turn on the check for new downloads, macOS asks whether Amiss may open your Downloads folder.</p>
+        <p>Second Look saves a list of the apps and programs on your Mac, apart from those made by Apple. For each one, it saves when you first and last opened it, on how many days, and when it was last checked. The list stays on your Mac. Anything you haven’t opened for 90 days is removed from it, except for apps in your Applications folder. If you turn off Second Look, Amiss deletes the list.</p>
+        <p>Amiss reads the results of Apple’s malware scans from the log that macOS keeps, and saves when each scan last ran and what it found. This stays on your Mac too.</p>
         <p>For each file in quarantine, Amiss saves where the file was and why it was removed. The file and this information stay on your Mac.</p>
         <p>If you turn on unusual activity, Amiss also saves which programs you use, on which days, when they were updated, and whether they run commands, use the internet or keep the processor busy. The places they connect to are saved in a scrambled form that doesn’t show the website or address. The full address appears only when Amiss reports it in an alert or in History. All of this stays on your Mac.</p>
         <p>If you turn on “What was exposed”, Amiss checks which browsers, wallets, password managers and similar items are on your Mac. It doesn’t open them. It saves only the steps you tick off.</p>
@@ -204,7 +223,7 @@
         <p>Amiss can cause your Mac to send something over the internet in five cases:</p>
         <ul>
           <li><strong>Looking for a new version.</strong> Once a day, Amiss asks this website for the newest version number. It sends nothing about you or your Mac, but GitHub, which hosts the website, can see your IP address. You can turn this off in Settings. If you choose to install a new version, Amiss downloads it from this website too.</li>
-          <li><strong>Checks with Apple.</strong> Amiss asks macOS whether an update is available, or whether Apple has checked a file, such as a new download. macOS may contact Apple to find out.</li>
+          <li><strong>Checks with Apple.</strong> Amiss asks macOS whether an update is available, or whether Apple has checked a file, such as a new download. macOS may contact Apple to find out. Once a day, Second Look also has macOS ask Apple whether your apps and their developers’ certificates are still approved, as macOS does when you open an app. Apple then learns which app or developer the question is about, and can see your IP address. Turning off Second Look stops this.</li>
           <li><strong>Looking up an internet address.</strong> If you ask who an address belongs to, it’s sent to the DNS service your Mac already uses to find websites.</li>
           <li><strong>Looking something up on VirusTotal.</strong> This website checks files and addresses for known threats. If you choose to use it, your browser sends it the address, or a code that identifies the file. The file itself isn’t uploaded.</li>
           <li><strong>Reporting a false alarm.</strong> If you choose to report an alert that was wrong, Amiss shows you the report and sends it only when you click Send. It includes the detection, the file’s path and code, the command, and anything you write. It doesn’t include your email address. Amiss removes usernames, passwords and full web addresses where it recognizes them. The report goes to a service hosted by Cloudflare, which sees your IP address. We use the address only to limit spam and don’t save it. Reports are deleted once nobody has sent the same one for 90 days. If a report can’t be sent this way, you can send it from your own mail app instead, which shows your email address.</li>
