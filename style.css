@@ -34,7 +34,9 @@ nav a:hover { text-decoration: underline; }
 .stage { margin-top: 12px; }
 @media (min-width: 1060px) { .stage { margin-top: -120px; } }
 .window { display: block; width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px var(--edge), 0 24px 48px -20px rgb(20 24 32 / .35); }
-.note { font-size: .875rem; color: var(--quiet); margin: 14px 0 0; }
+.note, figcaption { font-size: .875rem; color: var(--quiet); margin: 14px 0 0; }
+figure { margin: 0; }
+figure + figure { margin-top: 24px; }
 
 .hare { display: block; width: 230px; margin: 0 40px 0 auto; fill: var(--ink); }
 .eyes { fill: var(--field); }
