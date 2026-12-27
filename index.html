@@ -28,7 +28,7 @@
       <div class="lead">
         <h1>Amiss alerts you to suspicious changes on your Mac</h1>
         <p>Harmful apps and attackers often change settings, add hidden programs or trick you into giving them your password. Amiss looks for signs of this, tells you what it found and shows you what to do.</p>
-        <p class="status">Amiss is a Mac app for macOS 14 and later. It’s still being tested, so you can’t download it yet.</p>
+        <p class="status">Amiss is a Mac app for macOS 14 and later, including macOS 27. It’s still being tested, so you can’t download it yet.</p>
       </div>
       <div class="stage">
         <svg class="hare" viewBox="14 0 92 80" aria-hidden="true">
@@ -54,8 +54,8 @@
       <h2>What Amiss checks</h2>
       <dl>
         <div><dt>Programs that start by themselves</dt><dd>Harmful programs often set themselves to open every time you turn on your Mac.</dd></div>
-        <div><dt>Access from another computer</dt><dd>Settings, user accounts and apps that could let someone else control your Mac.</dd></div>
-        <div><dt>Commands used in attacks</dt><dd>For example, a command that a fake website tells you to paste into Terminal. Amiss also recognizes common ways of hiding what a command does, such as burying it in a very long script.</dd></div>
+        <div><dt>Access from another computer</dt><dd>Settings, user accounts and apps that could let someone else control your Mac. This includes accounts that have admin rights but aren’t on your Mac’s list of admins.</dd></div>
+        <div><dt>Commands used in attacks</dt><dd>For example, a command that a fake website tells you to paste into Terminal, or one that copies your saved passwords or a crypto wallet. Amiss also recognizes common ways of hiding what a command does, such as burying it in a very long script.</dd></div>
         <div><dt>Fake Apple apps</dt><dd>Apps that use a name like Finder or System Settings but don’t come from Apple. Amiss also notices names that only look the same, for example with a letter from another alphabet.</dd></div>
         <div><dt>Fake password requests</dt><dd>Windows that ask for your Mac password but come from a program you shouldn’t trust. Some of these programs keep closing Finder and the Dock, so that their window is all you can use. Amiss notices that too.</dd></div>
         <div><dt>Copies of your passwords</dt><dd>Programs that steal passwords often collect copies in one folder before sending them away. Amiss looks for those copies, and you can move them to the Trash from the alert.</dd></div>
@@ -78,6 +78,7 @@
         <h2>What happens when it finds something</h2>
         <p>You get an alert that says what changed, why it could be a problem and what to do next. Each one is marked Info, Suspicious or Critical. More technical details are there if you want them.</p>
         <p>If you made the change yourself, choose Expected. If you didn’t, Amiss can undo many changes for you and gives you steps for the rest. It only warns you, unless you choose to have it block or stop programs.</p>
+        <p>macOS updates change some settings too. Amiss recognizes many of those changes and lists them in History instead of alerting you. If something else changes around the same time, you still get an alert.</p>
       </div>
       <picture>
         <source srcset="images/alerts-dark.webp" media="(prefers-color-scheme: dark)">
@@ -274,6 +275,7 @@
       <div class="prose">
         <p>Amiss can’t catch everything. It doesn’t replace antivirus software or the protection built into macOS, and it doesn’t search every file on your Mac for viruses.</p>
         <p>It can miss a harmful program or file that looks ordinary or comes from a developer Apple has verified. The first time it runs, it treats your current settings as normal unless something already looks like an attack.</p>
+        <p>On macOS 27, Amiss can only fully check Chrome, Brave, Edge and Firefox if you allow it in System Settings. It tells you which of your browsers this affects and opens the right page for you.</p>
       </div>
     </div>
   </section>
