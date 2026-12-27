@@ -53,9 +53,9 @@
     <div class="wrap split">
       <h2>What Amiss checks</h2>
       <dl>
-        <div><dt>Programs that start by themselves</dt><dd>Harmful programs often set themselves to open every time you turn on your Mac.</dd></div>
+        <div><dt>Programs that start by themselves</dt><dd>Harmful programs often set themselves to open every time you turn on your Mac. Some use an Apple name to look harmless, and Amiss checks for that too.</dd></div>
         <div><dt>Access from another computer</dt><dd>Settings, user accounts and apps that could let someone else control your Mac. This includes accounts that have admin rights but aren’t on your Mac’s list of admins.</dd></div>
-        <div><dt>Commands used in attacks</dt><dd>For example, a command that a fake website tells you to paste into Terminal, or one that copies your saved passwords or a crypto wallet. Amiss also recognizes common ways of hiding what a command does, such as burying it in a very long script.</dd></div>
+        <div><dt>Commands used in attacks</dt><dd>For example, a command that a fake website tells you to paste into Terminal, one that copies your saved passwords or a crypto wallet, or one that lets other programs read the passwords saved in your browser. Many of these are over in a split second, so Amiss notices programs the moment they start. It also recognizes common ways of hiding what a command does, such as burying it in a very long script.</dd></div>
         <div><dt>Fake Apple apps</dt><dd>Apps that use a name like Finder or System Settings but don’t come from Apple. Amiss also notices names that only look the same, for example with a letter from another alphabet.</dd></div>
         <div><dt>Fake password requests</dt><dd>Windows that ask for your Mac password but come from a program you shouldn’t trust. Some of these programs keep closing Finder and the Dock, so that their window is all you can use. Amiss notices that too.</dd></div>
         <div><dt>Copies of your passwords</dt><dd>Programs that steal passwords often collect copies in one folder before sending them away. Amiss looks for those copies, and you can move them to the Trash from the alert.</dd></div>
@@ -77,7 +77,7 @@
       <div class="text">
         <h2>What happens when it finds something</h2>
         <p>You get an alert that says what changed, why it could be a problem and what to do next. Each one is marked Info, Suspicious or Critical. More technical details are there if you want them.</p>
-        <p>If you made the change yourself, choose Expected. If you didn’t, Amiss can undo many changes for you and gives you steps for the rest. It only warns you, unless you choose to have it block or stop programs.</p>
+        <p>If you made the change yourself, choose Allow. If you didn’t, Amiss can undo many changes for you and gives you steps for the rest. The button says what it will do, such as Turn Off or Move to Trash, and you confirm it first. On its own, Amiss only warns you, unless you choose to have it block or stop programs.</p>
         <p>macOS updates change some settings too. Amiss recognizes many of those changes and lists them in History instead of alerting you. If something else changes around the same time, you still get an alert.</p>
       </div>
       <picture>
@@ -215,7 +215,7 @@
       <h2>Why Amiss needs Endpoint Security</h2>
       <div class="prose">
         <p>Endpoint Security is a part of macOS that tells a security app when a program starts or opens a file. It also lets the app block a harmful program. Apple has to approve each developer who wants to use it, and Amiss doesn’t use it yet.</p>
-        <p>Today, Amiss looks at which programs are running about once a second. A harmful program can start and finish between two checks, so Amiss can miss it or respond too late.</p>
+        <p>Today, macOS tells Amiss about a program just after it starts. Amiss can alert you and stop the program, but it can’t hold it back first. Many attacks use programs that are over in a split second, so the damage may already be done. Amiss also can’t read the commands of programs that run with full administrator rights, and it can miss some very short ones when your Mac is busy.</p>
         <p>With Endpoint Security, Amiss would be able to:</p>
         <ul>
           <li>block a program that looks like an attack before it starts</li>
